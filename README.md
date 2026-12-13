@@ -20,6 +20,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Detecta socios que dejaron de asistir y ayuda a contactarlos antes de que no renueven.
+
+**Para:** Gimnasios y academias · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - **Socios y planes**: alta de socios con foto, plan mensual/trimestral/anual y precio libre.
