@@ -4,17 +4,17 @@
 
 # SocioFit
 
-**Control de membresías para gimnasios y academias, con carnet QR, vencimientos y recordatorios por WhatsApp. Offline-first, sin costos mensuales.**
+**Detecta socios que dejaron de asistir y ayuda a contactarlos antes de que no renueven.**
 
 <p>
-<img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo"/>
-<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native"/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"/>
-<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="MIT"/>
+<img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo" alt="Expo"/>
+<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native"/>
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript"/>
+<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite"/>
+<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
 
 </div>
 
@@ -24,63 +24,52 @@
 
 Detecta socios que dejaron de asistir y ayuda a contactarlos antes de que no renueven.
 
-**Para:** Gimnasios y academias · **Estado:** propuesta, aún sin construir
-
-📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
-
-> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+**Para:** Gimnasios y academias · **Estado:** en desarrollo (base programada, sin probar en teléfono)
 
 ## 🚀 Características
 
-- **Socios y planes**: alta de socios con foto, plan mensual/trimestral/anual y precio libre.
-- **Carnet QR**: cada socio tiene un QR para registrar asistencia en la puerta.
-- **Vencimientos**: panel con socios por vencer, vencidos y al día.
-- **Recordatorios locales**: notificaciones en el dispositivo, sin servidor.
-- **Cobro por WhatsApp**: mensaje de pago pre-llenado con un toque.
-- **Caja diaria**: pagos del día y resumen mensual.
+### Ya programado
+- Lista y alta, pantalla de detalle y formularios: socios con asistencias, contactos y días sin asistir.
+- Base de datos local SQLite y validaciones con pruebas.
 
-> Sin servidores, sin suscripciones y sin servicios de pago: todos los datos viven en el dispositivo (SQLite).
+### Planificado
+- [ ] Membresías y vencimientos
+- [ ] Ingreso con QR
+- [ ] Alerta de inactividad
+- [ ] Mensaje de recuperación
+- [ ] Indicador de renovación
 
 ## 🧰 Stack
 
 | Capa | Tecnología |
-| --- | --- |
+|---|---|
 | App | React Native + Expo (TypeScript) |
-| Datos | SQLite local (`expo-sqlite`) |
 | Navegación | Expo Router |
-| Distribución | APK / EAS Build local |
-
-### Modelo de datos
-
-- `socios (id, nombre, telefono, foto, creado_en)`
-- `planes (id, nombre, dias, precio)`
-- `membresias (id, socio_id, plan_id, inicio, vence, pagado)`
-- `asistencias (id, socio_id, fecha_hora)`
+| Datos | SQLite local (expo-sqlite) |
+| Pruebas | Jest |
 
 ## 🗺️ Roadmap
 
-- [ ] 1. Estructura base y navegación
-- [ ] 2. Socios, planes y membresías
-- [ ] 3. Escaneo QR y asistencias
-- [ ] 4. Recordatorios y WhatsApp
-- [ ] 5. Respaldo/exportación local
+1. Completar la base (4 días)
+2. Núcleo de la propuesta (9 días)
+3. Diferenciador (5 días)
+4. Piloto y lanzamiento (12 días)
+
+📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
 
 ## 📂 Estructura
 
-```text
+```
 SocioFit/
-├── app/            # Pantallas y rutas (Expo Router)
-├── src/
-│   ├── db/         # Esquema y consultas SQLite
-│   ├── components/ # Componentes reutilizables
-│   └── lib/        # Utilidades
-├── docs/assets/    # Logo y recursos del README
-└── .github/        # Plantillas, CI y Dependabot
+├── app/        # Pantallas y rutas
+├── src/        # Base de datos, componentes y lógica
+├── docs/       # Propuesta, planes y estado
+└── .github/    # CI y plantillas
 ```
 
 ## 🔧 Configuración
 
-Requisitos: Node.js 20+ y la app Expo Go (o un emulador).
+Requisitos: Node.js 20+ y Expo Go o un emulador.
 
 ```bash
 git clone https://github.com/Luiss2080/SocioFit.git
@@ -88,8 +77,6 @@ cd SocioFit
 npm install
 npx expo start
 ```
-
-> El repositorio está en fase inicial: la estructura y la documentación están listas y el código de la app se construye siguiendo el roadmap.
 
 ## 🧪 Pruebas
 
@@ -100,11 +87,11 @@ npx tsc --noEmit
 
 ## 🤝 Contribuir
 
-Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Para reportar vulnerabilidades consulta la [política de seguridad](SECURITY.md); para dudas, [SUPPORT.md](SUPPORT.md).
+Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
 
 ## 📄 Licencia
 
-Distribuido bajo licencia MIT. Consulta [LICENSE](LICENSE).
+Licencia MIT. Ver [LICENSE](LICENSE).
 
 ---
 
