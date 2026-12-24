@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colores de superficie y texto como variables (r g b): el tema oscuro solo cambia estos valores.
+   Deben coincidir con src/ui/paleta.ts (lo comprueba src/ui/__tests__/paleta.test.ts). */
+:root {
+  --fondo: 241 245 249;
+  --superficie: 255 255 255;
+  --tinta: 15 23 42;
+  --gris: 100 116 139;
+  --linea: 226 232 240;
+  --marca-suave: 254 226 226;
+  --acento: 185 28 28;
+  --exito-suave: 220 252 231;
+  --alerta-suave: 255 237 213;
+  --peligro-suave: 255 228 230;
+  --aviso-suave: 254 243 199;
+}
+
+.dark:root {
+  --fondo: 11 18 32;
+  --superficie: 19 28 46;
+  --tinta: 241 245 249;
+  --gris: 148 163 184;
+  --linea: 39 50 71;
+  --marca-suave: 76 29 29;
+  --acento: 252 165 165;
+  --exito-suave: 15 58 36;
+  --alerta-suave: 67 38 15;
+  --peligro-suave: 74 26 26;
+  --aviso-suave: 66 47 10;
+}
