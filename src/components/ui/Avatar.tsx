@@ -10,10 +10,10 @@ export const TONOS = [
   ['#fee2e2', '#b91c1c'],
   ['#DBEAFE', '#1D4ED8'],
   ['#CCFBF1', '#0F766E'],
-  ['#EDE9FE', '#6D28D9'],
+  ['#FFEDD5', '#C2410C'],
   ['#FCE7F3', '#BE185D'],
   ['#FEF3C7', '#B45309'],
-  ['#E0E7FF', '#4338CA'],
+  ['#E7E5E4', '#44403C'],
 ] as const;
 
 function tono(nombre: string) {
