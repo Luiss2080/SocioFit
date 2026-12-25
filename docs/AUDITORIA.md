@@ -62,3 +62,20 @@ Revisión hecha al cerrar la versión 0.1.0 (24/12/2026).
 | PRUEBAS | Pruebas de reglas | Hecho | `src/lib/__tests__/` |
 | PRUEBAS | Permisos denegados, 1.000 registros, actualización, Android real | Pendiente | Requieren teléfono |
 | ESTADO | Siguiente: editar/borrar, planes, QR, inactividad, mensaje, indicador | Hecho | `docs/ESTADO.md` |
+
+## Revisión final BRIEF7
+
+Revisión en pantalla contra CrucePass (celular 412×915 y tablet 820×1180, claro y oscuro) con Carla (dueña) y Sofía
+(socia).
+
+| Hallazgo | Nivel | Arreglo |
+|---|---|---|
+| Al guardar un plan o un socio abierto directo (enlace o recarga) «Atrás» fallaba sin historial | Alto | `volver()` en `src/lib/navegacion.ts` con ruta de respaldo |
+| La socia que ya renovó seguía viendo «Tu membresía vence pronto, renueva…» | Medio | Si hay un plan pagado que empieza después, dice «Ya renovaste: tu plan nuevo empieza el …» |
+| Gráfico de renovación: las barras tenían degradados naranja y rosado que no coincidían con la leyenda | Medio | Degradado del mismo color de cada serie |
+| Asistencia por hora: rayitas naranjas sueltas en la base por la serie vacía | Bajo | Con una sola serie la barra va centrada y sola |
+| Avatares en violeta e índigo, fuera de la paleta roja de la marca | Bajo | Tonos naranja y piedra |
+
+Acción real comprobada: renovación del plan de Sofía (S0003) con cobro de Bs 250 y su recibo. Permisos: la socia
+que abre por URL socios, informes, planes, usuarios, la ficha de otro socio o respaldo vuelve a su inicio; en
+Pagos solo ve los suyos. Sin errores de consola.
