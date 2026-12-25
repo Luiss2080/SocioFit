@@ -45,11 +45,11 @@ export function BarrasDobles({ datos, colorA = colores.alerta, colorB = colores.
         <Svg width={ancho} height={alto}>
           <Defs>
             <LinearGradient id={`${id}a`} x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor="#FB923C" />
+              <Stop offset="0" stopColor={colorA} stopOpacity={0.65} />
               <Stop offset="1" stopColor={colorA} />
             </LinearGradient>
             <LinearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={colores.claro} />
+              <Stop offset="0" stopColor={colorB} stopOpacity={0.65} />
               <Stop offset="1" stopColor={colorB} />
             </LinearGradient>
           </Defs>
@@ -57,13 +57,15 @@ export function BarrasDobles({ datos, colorA = colores.alerta, colorB = colores.
             <Rect key={f} x={0} y={alto - alto * f} width={ancho} height={1} fill={pal.linea} />
           ))}
           {datos.map((d, i) => {
+            // Con una sola serie (todas las «a» en cero) va una barra centrada, sin rayitas sueltas en la base.
+            const simple = datos.every((x) => x.a === 0);
             const centro = grupo * i + grupo / 2;
             const hA = Math.max(3, (d.a / maximo) * (alto - 8) * p);
             const hB = Math.max(3, (d.b / maximo) * (alto - 8) * p);
             return (
               <G key={d.etiqueta + i}>
-                <Rect x={centro - barra - 2} y={alto - hA} width={barra} height={hA} rx={barra / 2} fill={`url(#${id}a)`} />
-                <Rect x={centro + 2} y={alto - hB} width={barra} height={hB} rx={barra / 2} fill={`url(#${id}b)`} />
+                {simple ? null : <Rect x={centro - barra - 2} y={alto - hA} width={barra} height={hA} rx={barra / 2} fill={`url(#${id}a)`} />}
+                <Rect x={simple ? centro - barra / 2 : centro + 2} y={alto - hB} width={barra} height={hB} rx={barra / 2} fill={`url(#${id}b)`} />
               </G>
             );
           })}
