@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { listarAsistencias, type Asistencia } from '../../db/asistencias';
 import type { SocioResumen } from '../../db/socios';
-import { diasEntre, sumarDias } from '../../lib/fechas';
+import { diasEntre, fechaCorta, sumarDias } from '../../lib/fechas';
 import { hoyISO } from '../../lib/format';
 import { espacios } from '../../ui/tokens';
 import { imagenes } from '../../ui/imagenes';
@@ -19,6 +19,8 @@ export function InicioSocio({ socio, qr, gimnasio }: { socio: SocioResumen | nul
   const db = useSQLiteContext();
   const [ultimas, setUltimas] = useState<Asistencia[]>([]);
   const [mes, setMes] = useState(0);
+  // Fecha de inicio de una renovación ya pagada que empieza después del plan actual.
+  const [siguiente, setSiguiente] = useState<string | null>(null);
   const id = socio?.id;
 
   useFocusEffect(
@@ -28,6 +30,9 @@ export function InicioSocio({ socio, qr, gimnasio }: { socio: SocioResumen | nul
         setMes(l.length);
         setUltimas(l.slice(0, 4));
       });
+      void db
+        .getFirstAsync<{ desde: string }>("SELECT desde FROM membresias WHERE socio_id = ? AND estado != 'anulada' AND desde > ? ORDER BY desde LIMIT 1", id, hoyISO())
+        .then((f) => setSiguiente(f?.desde ?? null));
     }, [db, id]),
   );
 
@@ -52,7 +57,11 @@ export function InicioSocio({ socio, qr, gimnasio }: { socio: SocioResumen | nul
               <Text className="text-[12px] text-gris">{dias != null && dias < 0 ? 'días desde que venció' : 'días de membresía'}</Text>
             </View>
           </View>
-          {dias != null && dias <= 7 ? (
+          {dias != null && dias >= 0 && siguiente ? (
+            <Text className="rounded-campo bg-exito-suave p-m text-[13.5px] font-negrita text-exito dark:text-exito-claro">
+              Ya renovaste: tu plan nuevo empieza el {fechaCorta(siguiente)}.
+            </Text>
+          ) : dias != null && dias <= 7 ? (
             <Text className="rounded-campo bg-aviso-suave p-m text-[13.5px] font-negrita text-aviso dark:text-aviso-claro">
               {dias < 0 ? 'Tu membresía venció. Renuévala en la recepción para seguir entrenando.' : 'Tu membresía vence pronto. Si renuevas antes, no pierdes días: el plan nuevo empieza cuando termine el actual.'}
             </Text>
