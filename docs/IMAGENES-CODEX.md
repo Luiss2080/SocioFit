@@ -1,10 +1,10 @@
 # Imágenes para generar con Codex — SocioFit
 
-> **Estado: PROVISIONALES.** Codex se quedó sin cupo (vuelve el 26/12/2026 a las 22:20). Todas las imágenes
-> de `assets/images/` son ilustraciones planas provisionales dibujadas con Python y Pillow (degradados rojos de la
-> marca e íconos, sin texto), en las mismas rutas y medidas. Cuando vuelva el cupo, se regeneran con los prompts
-> de abajo y se reemplazan sin tocar código.
-
+> **Estado (25/12/2026): definitivas, dibujadas.** Codex no tuvo disponible su herramienta de imágenes, así que las 30
+> imágenes de `assets/images/` (marca, cabeceras, curva, bienvenida, ilustraciones, vacíos y planes) se dibujaron como
+> ilustraciones vectoriales SVG planas con volumen (degradados, sombras y brillos) en la paleta roja de la marca, sin
+> texto ni marcas, y se convirtieron a PNG en la misma ruta y medida. El favicon sale del ícono. Ninguna es de Codex;
+> si más adelante se quiere la versión fotográfica 3D, basta con correr los prompts de abajo y reemplazar los PNG.
 
 > Objetivo: que SocioFit tenga el mismo acabado visual que **CrucePass**: logo 3D con escena, cabecera de login con
 > escena a la derecha y zona libre a la izquierda, pie de login con ola oscura, cabecera de inicio con curva, curva
@@ -160,7 +160,7 @@ Estilo común: `Objeto único, ilustración 3D suave en rojo #EF4444 y gris clar
 
 ## Lista de control
 
-- [ ] Sin texto, letras ni números; sin marcas.
-- [ ] Transparencia real donde se pidió (sin cuadriculado ni fondo blanco).
-- [ ] Tamaño final exacto y menos de 500 KB.
-- [ ] Esquinas negras redondeadas del ícono rellenadas con el color de fondo.
+- [x] Sin texto, letras ni números; sin marcas.
+- [x] Transparencia real donde se pidió (sin cuadriculado ni fondo blanco).
+- [x] Tamaño final exacto y menos de 500 KB.
+- [x] Esquinas negras redondeadas del ícono rellenadas con el color de fondo.
