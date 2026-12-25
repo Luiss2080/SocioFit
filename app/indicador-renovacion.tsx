@@ -43,7 +43,7 @@ export default function IndicadorRenovacion() {
   const actual = meses?.find((m) => m.mes === elegido) ?? null;
   const volver = () => (router.canGoBack() ? router.back() : router.replace('/'));
   return (
-    <Pantalla encabezado={<EncabezadoApp titulo="Renovación" subtitulo="¿Las acciones funcionan?" onAtras={volver} />}>
+    <Pantalla encabezado={<EncabezadoApp titulo="Renovación" subtitulo="Cuántos renuevan cada mes" onAtras={volver} />}>
       {!meses || !actual ? (
         <Cargando filas={3} />
       ) : (
