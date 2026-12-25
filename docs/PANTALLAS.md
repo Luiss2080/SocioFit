@@ -2,16 +2,20 @@
 
 ## Mapa de navegación
 ```
-app/index.tsx  (Lista principal)
-├── app/nuevo.tsx  (Alta)
-├── app/detalle/[id].tsx  (Detalle)
-├── app/membresias-y-vencimientos.tsx  (HU-01, propuesta)
-├── app/ingreso-qr.tsx  (HU-02, propuesta)
-├── app/alerta-inactividad.tsx  (HU-03, propuesta)
-├── app/mensaje-recuperacion.tsx  (HU-04, propuesta)
-└── app/indicador-renovacion.tsx  (HU-05, propuesta)
+app/login.tsx · app/registro.tsx · app/bienvenida.tsx   (sin sesión)
+app/index.tsx  (Panel del gimnasio o inicio del socio)
+├── app/socios.tsx → app/socio/[id].tsx → app/socio-form.tsx
+│   ├── app/renovar/[id].tsx   (cobro y recibo)
+│   └── app/congelar/[id].tsx
+├── app/membresias-y-vencimientos.tsx  (HU-01)
+├── app/ingreso-qr.tsx                 (HU-02) · app/carnet.tsx
+├── app/alerta-inactividad.tsx         (HU-03) → app/mensaje-recuperacion.tsx (HU-04)
+├── app/indicador-renovacion.tsx       (HU-05) · app/informes.tsx
+├── app/planes.tsx → app/plan-form.tsx
+├── app/historial.tsx · app/pagos.tsx · app/avisos.tsx
+└── app/ajustes.tsx → preferencias, usuarios, respaldo, ayuda, reclamos, acerca
 ```
-Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
+Las pantallas de la plantilla (`nuevo`, `detalle/[id]`) se reemplazaron por `socio-form` y `socio/[id]`.
 
 ## Elementos comunes
 - Encabezado con título y botón volver.
