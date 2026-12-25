@@ -129,10 +129,11 @@ SocioFit/
    cd SocioFit
    npm install
    ```
-2. Levanta la app.
+2. Levanta la app (web en http://localhost:8100, o `npx expo start` para Expo Go).
    ```bash
-   npx expo start
+   npm run web
    ```
+   Cuentas de prueba en [CREDENCIALES.md](docs/CREDENCIALES.md).
 3. Escanea el código QR con Expo Go, o abre un emulador desde la misma terminal.
 
 ## 🧪 Pruebas
@@ -144,19 +145,17 @@ npx tsc --noEmit
 
 ## 🔒 Seguridad
 
-- Los datos se guardan solo en el dispositivo, en una base SQLite local. No hay servidor, cuentas ni sincronización.
-- La app no pide contraseña: quien tenga el teléfono desbloqueado puede ver los registros.
-- No hay copia de seguridad: si se borra la app o se pierde el teléfono, se pierden los datos.
+- Los datos se guardan solo en el dispositivo, en una base SQLite local. No hay servidor ni sincronización.
+- Cada persona entra con usuario y contraseña (guardada con sal y hash); los roles limitan lo que ve cada uno.
+- El QR del carnet va firmado con una clave del gimnasio: una copia modificada se rechaza.
+- Respaldo y restauración en un archivo desde Cuenta → Respaldo de datos.
 - Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
 
 ## 🚧 Lo que todavía no existe
 
-- Editar y borrar registros.
-- Ingreso con QR.
-- Alerta de inactividad.
-- Mensaje de recuperación.
-- Indicador de renovación.
-- Prueba en un teléfono real: hasta ahora se ejecutó en la versión web.
+- APK y prueba en un teléfono Android real: hasta ahora se verificó en la versión web (celular y tablet).
+- Piloto con gimnasios reales.
+- Imágenes definitivas: las actuales son provisionales (ver [IMAGENES-CODEX.md](docs/IMAGENES-CODEX.md)).
 
 ### 🗺️ Roadmap
 
