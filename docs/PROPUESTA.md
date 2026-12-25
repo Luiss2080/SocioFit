@@ -36,40 +36,40 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando abro Vencimientos, entonces veo quién vence en 7 días y quién ya venció.
-- [ ] Caso borde: Renovar antes extiende desde el vencimiento actual.
+- [x] Dado que uso la app, cuando abro Vencimientos, entonces veo quién vence en 7 días y quién ya venció.
+- [x] Caso borde: Renovar antes extiende desde el vencimiento actual.
 
 ### HU-02 — Ingreso con QR
 **Como** dueño del gimnasio **quiero** ingreso con QR **para** registrar asistencia sin demora.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 4 días.
 
-- [ ] Dado que uso la app, cuando escaneo el carnet del socio, entonces se registra la asistencia y muestra su estado.
-- [ ] Caso borde: Dos lecturas en la misma hora cuentan una vez.
+- [x] Dado que uso la app, cuando escaneo el carnet del socio, entonces se registra la asistencia y muestra su estado.
+- [x] Caso borde: Dos lecturas en la misma hora cuentan una vez.
 
 ### HU-03 — Alerta de inactividad
 **Como** dueño del gimnasio **quiero** alerta de inactividad **para** reaccionar antes de la baja.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando un socio pasa el plazo sin venir, entonces aparece en la lista de inactivos.
-- [ ] Caso borde: Un plan vencido o congelado no alerta.
+- [x] Dado que uso la app, cuando un socio pasa el plazo sin venir, entonces aparece en la lista de inactivos.
+- [x] Caso borde: Un plan vencido o congelado no alerta.
 
 ### HU-04 — Mensaje de recuperación
 **Como** dueño del gimnasio **quiero** mensaje de recuperación **para** traer de vuelta al socio.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando toco Escribir en un inactivo, entonces se abre WhatsApp y queda el contacto anotado.
-- [ ] Caso borde: No se sugiere repetir antes de siete días.
+- [x] Dado que uso la app, cuando toco Escribir en un inactivo, entonces se abre WhatsApp y queda el contacto anotado.
+- [x] Caso borde: No se sugiere repetir antes de siete días.
 
 ### HU-05 — Indicador de renovación
 **Como** dueño del gimnasio **quiero** indicador de renovación **para** saber si las acciones funcionan.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando abro el indicador del mes, entonces veo vencidos, renovados y porcentaje.
-- [ ] Caso borde: Sin vencimientos no se divide entre cero.
+- [x] Dado que uso la app, cuando abro el indicador del mes, entonces veo vencidos, renovados y porcentaje.
+- [x] Caso borde: Sin vencimientos no se divide entre cero.
 
 ## 5. Pantallas
 | Historia | Pantalla |

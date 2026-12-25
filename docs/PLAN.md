@@ -13,16 +13,16 @@ Detecta socios que dejaron de asistir y ayuda a contactarlos antes de que no ren
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Membresías y vencimientos
-- [ ] Ingreso con QR
-- [ ] Alerta de inactividad
+- [x] Membresías y vencimientos
+- [x] Ingreso con QR
+- [x] Alerta de inactividad
 
 ## Fase 3. Diferenciador
-- [ ] Mensaje de recuperación
-- [ ] Indicador de renovación
+- [x] Mensaje de recuperación
+- [x] Indicador de renovación
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes
