@@ -182,7 +182,7 @@ export default function Login() {
         <Redes />
         <View className="flex-row gap-[6px] items-center justify-center mt-l px-l">
           <Ionicons name="cloud-offline-outline" size={14} color={pal.gris} />
-          <Text className="text-gris text-[12px]">Valida sin internet · Tus datos quedan en este teléfono</Text>
+          <Text className="text-gris text-[12px]">Funciona sin internet · Tus datos quedan en este teléfono</Text>
         </View>
         <ImagenAncha source={imagenes.pieLogin} proporcion={proporciones.pieLogin} className="mt-m opacity-[0.95]" accessibilityIgnoresInvertColors />
       </ScrollView>
