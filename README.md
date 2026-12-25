@@ -28,11 +28,20 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Lista de registros de SocioFit" /></a><br /><sub>Inicio</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/nuevo.png"><img src="docs/screenshots/nuevo.png" width="100%" alt="Formulario para registrar socio" /></a><br /><sub>Formulario</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/detalle.png"><img src="docs/screenshots/detalle.png" width="100%" alt="Detalle de un registro de SocioFit" /></a><br /><sub>Detalle</sub></td>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/celular/02-inicio.png"><img src="docs/capturas/celular/02-inicio.png" width="100%" alt="Panel del gimnasio" /></a><br /><sub>Inicio</sub></td>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/celular/03-socios.png"><img src="docs/capturas/celular/03-socios.png" width="100%" alt="Lista de socios con filtros" /></a><br /><sub>Socios</sub></td>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/celular/05-ingreso-qr.png"><img src="docs/capturas/celular/05-ingreso-qr.png" width="100%" alt="Ingreso con QR o código" /></a><br /><sub>Ingreso</sub></td>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/celular/11-carnet-id-3.png"><img src="docs/capturas/celular/11-carnet-id-3.png" width="100%" alt="Carnet digital con QR" /></a><br /><sub>Carnet</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/celular/06-membresias-y-vencimientos.png"><img src="docs/capturas/celular/06-membresias-y-vencimientos.png" width="100%" alt="Vencimientos" /></a><br /><sub>Vencimientos</sub></td>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/celular/07-alerta-inactividad.png"><img src="docs/capturas/celular/07-alerta-inactividad.png" width="100%" alt="Socios inactivos" /></a><br /><sub>Inactivos</sub></td>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/celular/08-indicador-renovacion.png"><img src="docs/capturas/celular/08-indicador-renovacion.png" width="100%" alt="Indicador de renovación" /></a><br /><sub>Renovación</sub></td>
+    <td align="center" valign="top" width="25%"><a href="docs/capturas/oscuro/02-inicio.png"><img src="docs/capturas/oscuro/02-inicio.png" width="100%" alt="Inicio en tema oscuro" /></a><br /><sub>Tema oscuro</sub></td>
   </tr>
 </table>
+
+Más capturas (tablet y cuenta de socio) en [docs/capturas](docs/capturas).
 
 Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
 
