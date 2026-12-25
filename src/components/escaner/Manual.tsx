@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { claveGimnasio } from '../../db/asistencias';
 import { listarSocios } from '../../db/socios';
 import { contenidoQR } from '../../lib/ingreso';
+import { hoyISO } from '../../lib/format';
 import { MODO_DEMO } from '../../modoDemo';
 import { espacios } from '../../ui/tokens';
 import { Text } from '../Texto';
@@ -15,7 +16,7 @@ type Prueba = { texto: string; valor: string };
 /** Carnets reales de la base para probar el escáner en desarrollo (como el acceso rápido del login). */
 async function codigosDePrueba(db: ReturnType<typeof useSQLiteContext>): Promise<Prueba[]> {
   const [clave, socios] = await Promise.all([claveGimnasio(db), listarSocios(db)]);
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
   const lista: Prueba[] = [];
   const alDia = socios.find((s) => (s.estado === 'activa' || s.estado === 'por_vencer') && (!s.ultima || s.ultima.slice(0, 10) < hoy));
   const vino = socios.find((s) => s.ultima && Date.now() - new Date(s.ultima).getTime() < 3600000);
