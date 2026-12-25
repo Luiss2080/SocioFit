@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, View } from 'react-native';
@@ -11,6 +11,7 @@ import { precioPorDia, TIPOS_PLAN, validarPlan, type TipoPlan } from '../src/lib
 import { useDiseno } from '../src/ui/diseno';
 import { imagenPlan } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 type Errores = ReturnType<typeof validarPlan> & { general?: string };
 
@@ -58,7 +59,7 @@ export default function FormPlan() {
     try {
       await guardarPlan(db, { nombre, tipo, precio: Number(precio.replace(',', '.')), dias: Number(dias), clases: tipo === 'clases' ? Number(clases) : null, descripcion }, id ? Number(id) : undefined);
       toast({ texto: 'Guardado correctamente.', icono: 'pricetags' });
-      router.back();
+      volver('/planes');
     } catch (err) {
       console.error(err);
       setErrores({ general: 'No se pudo guardar. Intenta de nuevo.' });
@@ -71,7 +72,7 @@ export default function FormPlan() {
   const d = Number(dias);
   return (
     <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Pantalla encabezado={<EncabezadoApp titulo={id ? 'Editar plan' : 'Nuevo plan'} subtitulo="Lo que se cobra en la recepción" onAtras={() => router.back()} />} pie={listo ? <BotonDegradado texto="Guardar plan" icono="checkmark-circle-outline" onPress={() => void guardar()} cargando={guardando} /> : undefined}>
+      <Pantalla encabezado={<EncabezadoApp titulo={id ? 'Editar plan' : 'Nuevo plan'} subtitulo="Lo que se cobra en la recepción" onAtras={() => volver('/planes')} />} pie={listo ? <BotonDegradado texto="Guardar plan" icono="checkmark-circle-outline" onPress={() => void guardar()} cargando={guardando} /> : undefined}>
         {!listo ? (
           <Cargando filas={2} />
         ) : (

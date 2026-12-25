@@ -11,6 +11,7 @@ import { fechaCorta, leerFechaCorta } from '../src/lib/fechas';
 import { hoyISO } from '../src/lib/format';
 import { useDiseno } from '../src/ui/diseno';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 const OBJETIVOS = ['Bajar de peso', 'Ganar masa muscular', 'Mejorar la resistencia', 'Salud y bienestar', 'Preparación deportiva'];
 type Errores = Partial<Record<'nombre' | 'telefono' | 'correo' | 'nacimiento' | 'general', string>>;
@@ -68,7 +69,7 @@ export default function FormSocio() {
       if (id) {
         await actualizarSocio(db, Number(id), datos);
         toast({ texto: 'Guardado correctamente.', icono: 'checkmark-circle' });
-        router.back();
+        volver('/socios');
       } else {
         const nuevo = await crearSocio(db, datos);
         toast({ texto: `${nombre.trim()} ya tiene su carnet`, icono: 'id-card' });
@@ -90,7 +91,7 @@ export default function FormSocio() {
   return (
     <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Pantalla
-        encabezado={<EncabezadoApp titulo={id ? 'Editar socio' : 'Nuevo socio'} subtitulo={id ? 'Datos y foto del carnet' : 'Después eliges su plan'} onAtras={() => router.back()} />}
+        encabezado={<EncabezadoApp titulo={id ? 'Editar socio' : 'Nuevo socio'} subtitulo={id ? 'Datos y foto del carnet' : 'Después eliges su plan'} onAtras={() => volver('/socios')} />}
         pie={listo ? <BotonDegradado texto={id ? 'Guardar cambios' : 'Guardar y elegir plan'} icono={id ? 'checkmark-circle-outline' : 'arrow-forward-circle-outline'} onPress={() => void guardar()} cargando={guardando} /> : undefined}
       >
         {!listo ? (
